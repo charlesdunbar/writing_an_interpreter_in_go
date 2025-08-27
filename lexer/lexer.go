@@ -15,6 +15,9 @@ func New(input string) *Lexer {
 	return l
 }
 
+// Read the next character
+// Return 0 if we're at the length of input
+// Return the readPosition otherwise
 func (l *Lexer) readChar() {
 	if l.readPosition >= len(l.input) {
 		l.ch = 0
