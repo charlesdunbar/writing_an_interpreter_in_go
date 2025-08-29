@@ -8,12 +8,12 @@ type Node interface {
 
 type Statement interface {
 	Node
-	statementNode()
+	statementNode() // Fake function for Go typing
 }
 
 type Expression interface {
 	Node
-	expressionNode()
+	expressionNode() // Fake function for Go typing
 }
 
 // The root node of every AST
@@ -35,7 +35,7 @@ type LetStatement struct {
 	Value Expression
 }
 
-func (ls *LetStatement) statementNode()       {} // Fake function for Go typing
+func (ls *LetStatement) statementNode()       {}
 func (ls *LetStatement) TokenLiteral() string { return ls.Token.Literal }
 
 type Identifier struct {
@@ -45,3 +45,11 @@ type Identifier struct {
 
 func (i *Identifier) expressionNode()      {}
 func (i *Identifier) TokenLiteral() string { return i.Token.Literal }
+
+type ReturnStatement struct {
+	Token       token.Token // the 'return' token
+	ReturnValue Expression
+}
+
+func (rs *ReturnStatement) statementNode()       {}
+func (rs *ReturnStatement) TokenLiteral() string { return rs.Token.Literal }
