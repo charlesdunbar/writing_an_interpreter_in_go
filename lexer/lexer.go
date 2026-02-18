@@ -119,6 +119,9 @@ func (l *Lexer) readNumber() string {
 	return l.input[position:l.position]
 }
 
+// peek at next input character
+// return 0 if no more characters
+// does not adjust any cursors
 func (l *Lexer) peekChar() byte {
 	if l.readPosition >= len(l.input) {
 		return 0
@@ -127,16 +130,19 @@ func (l *Lexer) peekChar() byte {
 	}
 }
 
+// calls readChar while we match whitespace characters
 func (l *Lexer) skipWhitespace() {
 	for l.ch == ' ' || l.ch == '\t' || l.ch == '\n' || l.ch == '\r' {
 		l.readChar()
 	}
 }
 
+// returns if the character is a letter
 func isLetter(ch byte) bool {
 	return 'a' <= ch && ch <= 'z' || 'A' <= ch && ch <= 'Z' || ch == '_'
 }
 
+// returns if the character is 0 through 9
 func isDigit(ch byte) bool {
 	return '0' <= ch && ch <= '9'
 }
