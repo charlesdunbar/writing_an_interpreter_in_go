@@ -14,7 +14,7 @@ func TestLetStatements(t *testing.T) {
 		expectedValue      interface{}
 	}{
 		{"let x = 5;", "x", 5},
-		//{"let y = true;", "y", true},
+		{"let y = true;", "y", true},
 		{"let foobar = y;", "foobar", "y"},
 	}
 
@@ -48,7 +48,7 @@ func TestReturnStatements(t *testing.T) {
 		expectedValue interface{}
 	}{
 		{"return 5;", 5},
-		//{"return true;", true},
+		{"return true;", true},
 		{"return foobar;", "foobar"},
 	}
 
