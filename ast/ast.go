@@ -298,6 +298,7 @@ func (al *ArrayLiteral) String() string {
 	return out.String()
 }
 
+// Struct used for accessing elements of an Array
 type IndexExpression struct {
 	Token token.Token // The [ token
 	Left  Expression // object being accessed - array[3] == array
