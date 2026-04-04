@@ -301,8 +301,8 @@ func (al *ArrayLiteral) String() string {
 // Struct used for accessing elements of an Array
 type IndexExpression struct {
 	Token token.Token // The [ token
-	Left  Expression // object being accessed - array[3] == array
-	Index Expression // index being accessed - array[3] == 3
+	Left  Expression  // object being accessed - array[3] == array
+	Index Expression  // index being accessed - array[3] == 3
 }
 
 func (ie *IndexExpression) expressionNode()      {}
@@ -315,6 +315,33 @@ func (ie *IndexExpression) String() string {
 	out.WriteString("[")
 	out.WriteString(ie.Index.String())
 	out.WriteString("])")
+
+	return out.String()
+}
+
+type HashLiteral struct {
+	Token token.Token // the '{' token
+	// We only are going to accept string, int, bool as keys, but can't enforce that in parsing
+	// We'd like to let the following work, which would break if we enforced here
+	// let key = "name";
+	// let hash = {key: "Monkey"};
+	// Lots of things evaluate to string, int, bool, so we need to do said evaluation
+	Pairs map[Expression]Expression
+}
+
+func (hl *HashLiteral) expressionNode()      {}
+func (hl *HashLiteral) TokenLiteral() string { return hl.Token.Literal }
+func (hl *HashLiteral) String() string {
+	var out bytes.Buffer
+
+	pairs := []string{}
+	for key, value := range hl.Pairs {
+		pairs = append(pairs, key.String()+":"+value.String())
+	}
+
+	out.WriteString("{")
+	out.WriteString(strings.Join(pairs, ", "))
+	out.WriteString("}")
 
 	return out.String()
 }
