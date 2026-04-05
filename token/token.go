@@ -48,6 +48,7 @@ const (
 	FALSE    = "FALSE"
 	IF       = "IF"
 	ELSE     = "ELSE"
+	MACRO    = "MACRO"
 	RETURN   = "RETURN"
 )
 
@@ -58,6 +59,7 @@ var keywords = map[string]TokenType{
 	"false":  FALSE,
 	"if":     IF,
 	"else":   ELSE,
+	"macro":  MACRO,
 	"return": RETURN,
 }
 
