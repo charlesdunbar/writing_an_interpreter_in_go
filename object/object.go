@@ -19,6 +19,7 @@ const (
 	HASH_OBJ         = "HASH"
 	INTEGER_OBJ      = "INTEGER"
 	NULL_OBJ         = "NULL"
+	QUOTE_OBJ        = "QUOTE"
 	RETURN_VALUE_OBJ = "RETURN_VALUE"
 	STRING_OBJ       = "STRING"
 )
@@ -182,4 +183,16 @@ func (h *Hash) Inspect() string {
 	out.WriteString("}")
 
 	return out.String()
+}
+
+// Lost chapter things - quote used from elixir - used to stop the argument from being evaluated
+// Used for macros
+
+type Quote struct {
+	Node ast.Node
+}
+
+func (q *Quote) Type() ObjectType { return QUOTE_OBJ }
+func (q *Quote) Inspect() string {
+	return "QUOTE(" + q.Node.String() + ")"
 }
